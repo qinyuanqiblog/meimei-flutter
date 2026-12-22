@@ -1,7 +1,10 @@
 # 梅梅影院
 
-基于 Flutter 开发的影视聚合客户端,支持 Android、iOS、Windows、macOS、Linux 和 Web。
-内置媒体播放器、直播电视、DLNA 投屏,并提供多套主题。
+基于 Flutter 开发的影视聚合客户端,内置媒体播放器、直播电视、DLNA 投屏,并提供多套主题。
+
+> 📱 **平台说明**:目前仅在 **Android** 上完整测试。项目为 Flutter 跨平台工程,
+> 其他平台(iOS、Windows、macOS、Linux、Web)尚未测试,不保证可用。😄😄
+> 项目诞生源自于多年前的心口开河，哈哈 VibeCoding  have fun
 
 > ⚠️ **本项目需要配合后端 [meimei-movie](https://github.com/qinyuanqiblog/meimei-movie) 使用。**
 
@@ -9,13 +12,13 @@
 
 ## 项目截图
 
-| 首页 | 详情页 |
-| :---: | :---: |
-| <img src="readmeDoc/首页.jpg" width="260" /> | <img src="readmeDoc/详情页.jpg" width="260" /> |
+| 首页 | 详情页 | 排行 |
+| :---: | :---: | :---: |
+| <img src="readmeDoc/首页.jpg" width="220" /> | <img src="readmeDoc/详情页.jpg" width="220" /> | <img src="readmeDoc/排行.jpg" width="220" /> |
 
-| 排行 | 我的 |
+| 我的 | 看电视 |
 | :---: | :---: |
-| <img src="readmeDoc/排行.jpg" width="260" /> | <img src="readmeDoc/我的.jpg" width="260" /> |
+| <img src="readmeDoc/我的.jpg" width="220" /> | <img src="readmeDoc/电视.jpg" width="220" /> |
 
 ## 功能特性
 
@@ -31,7 +34,11 @@
   - 硬件加速等播放设置
   - 断点续播、跳过片头片尾标记
   - DLNA 投屏
-- **看电视**:央视、卫视、地方台等免费直播
+- **看电视**:央视、卫视、地方台、电影等免费直播
+  - 多个直播源合并为统一频道列表,按分类浏览(最近看过、我的收藏、央视、卫视、地方等)
+  - 后台自动检测频道可用性,优先使用可播放线路,失效线路自动切换
+  - 支持频道搜索(含拼音和首字母)
+  - 支持全屏观看和画面比例切换
 - **我的**:观看记录、继续观看、我的收藏、播放设置
 - **主题**:清新暖阳、暗夜流光、清爽海洋三套主题
 - **自适应布局**:适配手机、平板、桌面和 TV 遥控器焦点操作
