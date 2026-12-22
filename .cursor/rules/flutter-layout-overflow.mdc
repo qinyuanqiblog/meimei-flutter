@@ -1,0 +1,59 @@
+---
+description: Prevent Flutter RenderFlex overflow (OVERFLOWED BY N PIXELS) in cards/rails
+globs: **/*.dart
+alwaysApply: false
+---
+
+# Flutter layout — no magic-height overflows
+
+Before finishing any UI change that uses a **fixed height** + `Column` (horizontal `ListView`, grid cell, poster card):
+
+## Hard rules
+
+1. **Never** size a parent by summing `posterH + gap + ~title + ~score`. Font metrics drift → `OVERFLOWED BY N PIXELS`.
+2. In a bounded-height card: **bottom meta is fixed; poster is `Expanded`** (or `Flexible`).
+3. Always set explicit `TextStyle.height` (e.g. `1.2`) on title/subtitle/score in tight cards.
+4. If score/meta can be missing, reserve the same vertical space (placeholder `SizedBox`) so row heights stay even — do not let optional widgets change total height inside a tight box unless the poster is `Expanded`.
+5. After editing home/detail rails: mentally check **debug overflow stripes**; if height is guessed, prefer `Expanded` over bumping a magic number.
+
+## Pattern
+
+```dart
+SizedBox(
+  height: railHeight, // cross-axis bound for horizontal ListView only
+  child: ListView.separated(
+    scrollDirection: Axis.horizontal,
+    itemBuilder: (_, i) => SizedBox(
+      width: itemW,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: poster), // absorbs font/metric variance
+          const SizedBox(height: 7),
+          Text(title, maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 13, height: 1.2, ...)),
+          Text(scoreOrEpisode, maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 11, height: 1.2, ...)),
+        ],
+      ),
+    ),
+  ),
+);
+```
+
+## Anti-pattern
+
+```dart
+// ❌ BAD — will overflow on real devices/fonts
+SizedBox(
+  height: 168 + 7 + 16 + 14, // guessed
+  child: Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      SizedBox(height: 168, child: poster),
+      Text(title), // real height > estimate
+      Text(score),
+    ],
+  ),
+);
+```
